@@ -1,0 +1,18 @@
+# GPU inference stack. Install AFTER requirements.txt on a CUDA-capable host:
+#   pip install -r requirements.txt
+#   pip install -r requirements-gpu.txt --extra-index-url https://download.pytorch.org/whl/cu121
+#
+# Verify with: python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+
+torch==2.3.1+cu121
+torchvision==0.18.1+cu121
+
+# ONNX Runtime with CUDA execution provider (Phase 4)
+onnxruntime-gpu==1.18.0
+onnx==1.16.1
+onnxsim==0.4.36
+
+# TensorRT (Phase 4) — install via NVIDIA's instructions matching your CUDA/TensorRT
+# version; the Python wheel alone is usually insufficient. See docs/aws-deployment.md.
+# tensorrt==10.*
+# pycuda==2024.1

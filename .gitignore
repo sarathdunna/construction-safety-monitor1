@@ -1,0 +1,54 @@
+# Models (large, environment-specific — fetch/train separately)
+*.pt
+*.onnx
+*.engine
+models/
+backend/models/
+
+# Recordings / snapshots / alert database
+data/
+backend/data/
+*.mp4
+*.avi
+*.mkv
+snapshots/
+# Keep the small synthetic test fixture used by manual pipeline verification
+!backend/tests/fixtures/*.mp4
+
+# Environment files
+.env
+*/.env
+!.env.example
+!*/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Pre-rebuild scaffold, kept locally for reference only
+legacy/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
