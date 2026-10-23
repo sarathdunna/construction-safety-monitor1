@@ -43,8 +43,11 @@ export function connectStream(handlers: StreamHandlers): () => void {
   let closedByCaller = false;
   let retryDelayMs = 1000;
   let lastBlobUrl: string | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
 
   const connect = () => {
+    retryTimer = null;
+    if (closedByCaller) return;
     handlers.onStateChange("connecting");
     socket = new WebSocket(api.wsStreamUrl);
     socket.binaryType = "blob";
@@ -79,7 +82,7 @@ export function connectStream(handlers: StreamHandlers): () => void {
         return;
       }
       handlers.onStateChange("reconnecting");
-      setTimeout(connect, retryDelayMs);
+      retryTimer = setTimeout(connect, retryDelayMs);
       retryDelayMs = Math.min(retryDelayMs * 2, 10000);
     };
 
@@ -92,6 +95,7 @@ export function connectStream(handlers: StreamHandlers): () => void {
 
   return () => {
     closedByCaller = true;
+    if (retryTimer) clearTimeout(retryTimer);
     socket?.close();
     if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
   };
