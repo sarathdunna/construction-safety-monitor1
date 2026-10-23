@@ -38,6 +38,7 @@ Known limitations
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from app.detector import RawDetection
@@ -47,8 +48,11 @@ VEST_TOKENS = ("vest", "hi-vis", "hivis", "high_vis", "high-vis")
 GLOVE_TOKENS = ("glove",)
 PERSON_TOKEN = "person"
 
-NO_HELMET_TOKENS = ("no_helmet", "no-helmet", "nohelmet", "no_hardhat")
+NO_HELMET_TOKENS = ("no_helmet", "no-helmet", "nohelmet", "no_hardhat", "no-hardhat", "nohardhat")
 NO_VEST_TOKENS = ("no_vest", "no-vest", "novest")
+# Explicit-negative class names such as "NO-Hardhat" or "NO-Safety Vest"
+# (Roboflow construction-PPE datasets) or "without_helmet".
+NEGATIVE_PREFIX = re.compile(r"^(no|without)[\s_\-]")
 
 
 def _matches(label: str, tokens: tuple[str, ...]) -> bool:
@@ -58,7 +62,7 @@ def _matches(label: str, tokens: tuple[str, ...]) -> bool:
 def classify_ppe_label(label: str) -> str | None:
     """Map a raw model class name to a coarse PPE category, or None."""
     label = label.lower()
-    if _matches(label, NO_HELMET_TOKENS) or _matches(label, NO_VEST_TOKENS):
+    if NEGATIVE_PREFIX.match(label) or _matches(label, NO_HELMET_TOKENS) or _matches(label, NO_VEST_TOKENS):
         return None  # explicit-negative classes are not treated as PPE presence
     if label == PERSON_TOKEN:
         return "person"

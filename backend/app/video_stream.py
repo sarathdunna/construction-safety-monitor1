@@ -147,12 +147,20 @@ class VideoProcessor:
                 reconnect_delay = min(reconnect_delay * 2, settings.MAX_RECONNECT_DELAY_SECS)
                 continue
 
+            frame_start = time.perf_counter()
             try:
                 self._process_frame(frame)
             except Exception as exc:
                 logger.error(json.dumps({"event": "inference_failed", "reason": str(exc)}))
                 frame_processing_failures_total.labels(camera_id=settings.CAMERA_ID, reason="inference_error").inc()
                 continue
+
+            if self._is_file_source:
+                # Cameras deliver frames in real time; a file would otherwise be
+                # read as fast as inference runs, so pace it to TARGET_FPS.
+                remaining = 1.0 / settings.TARGET_FPS - (time.perf_counter() - frame_start)
+                if remaining > 0:
+                    time.sleep(remaining)
 
             now = time.perf_counter()
             self._fps = 1.0 / max(now - prev_time, 1e-6)

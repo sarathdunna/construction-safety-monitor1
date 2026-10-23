@@ -155,7 +155,7 @@ the NVIDIA Container Toolkit above.
 ## 5. Deploy the application
 
 ```bash
-git clone <YOUR-REPO-URL> construction-safety-monitor
+git clone https://github.com/sarathdunna/construction-safety-monitor1.git construction-safety-monitor
 cd construction-safety-monitor
 sudo mkdir -p /opt/construction-safety-monitor
 sudo cp -r . /opt/construction-safety-monitor

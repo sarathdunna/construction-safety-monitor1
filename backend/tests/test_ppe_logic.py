@@ -23,6 +23,12 @@ def test_classify_ppe_label_variants():
     assert classify_ppe_label("hi-vis vest") == "vest"
     assert classify_ppe_label("glove") == "glove"
     assert classify_ppe_label("no_helmet") is None
+    # Roboflow construction-PPE style negatives must not count as PPE present
+    assert classify_ppe_label("NO-Hardhat") is None
+    assert classify_ppe_label("NO-Safety Vest") is None
+    assert classify_ppe_label("without_helmet") is None
+    assert classify_ppe_label("Hardhat") == "helmet"
+    assert classify_ppe_label("Safety Vest") == "vest"
     assert classify_ppe_label("car") is None
 
 

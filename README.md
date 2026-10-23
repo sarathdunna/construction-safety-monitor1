@@ -51,10 +51,8 @@ construction-safety-monitor/
 
 ## Prerequisites
 
-- Python 3.11 (this repo was developed/verified against the closest
-  available interpreter, Python 3.12 — see *Verification results* in the
-  project summary; 3.11 is recommended for closest parity with pinned
-  dependencies)
+- Python 3.11 or 3.12 (the backend tests pass on 3.12; 3.11 is closest to
+  the pinned dependencies)
 - Node.js 18+ and npm (for the frontend — not required to run the backend
   alone)
 - A webcam, an RTSP camera URL, or a sample video file

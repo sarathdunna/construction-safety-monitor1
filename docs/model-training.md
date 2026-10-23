@@ -24,9 +24,10 @@ model that was fine-tuned on a PPE-labeled dataset via `PPE_MODEL_PATH`.
 
 Class naming matters: `app/ppe_logic.py`'s `classify_ppe_label()` matches
 class names containing `helmet`/`hardhat`, `vest`/`hi-vis`, and `glove`
-(case-insensitive substring match). If your dataset uses different class
-names, either rename them during dataset prep or extend
-`classify_ppe_label()`.
+(case-insensitive substring match). Explicit-negative classes such as
+`NO-Hardhat`, `NO-Safety Vest` or `no_helmet` are recognised and never
+counted as PPE present. If your dataset uses different class names, either
+rename them during dataset prep or extend `classify_ppe_label()`.
 
 ## Training with Ultralytics
 
