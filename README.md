@@ -231,3 +231,7 @@ walkthrough.
 - [`docs/model-training.md`](docs/model-training.md) — training/validating a custom PPE model
 - [`docs/aws-deployment.md`](docs/aws-deployment.md) — EC2 GPU deployment, IAM, TLS, cost/privacy/retention
 - [`docs/operations.md`](docs/operations.md) — health checks, logs, scaling, incident response
+
+## Licence
+
+GNU AGPL-3.0. See [LICENSE](LICENSE). The project builds on [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics), which is AGPL-3.0, so this repository uses the same licence. Model weights and datasets are not part of this repository and stay under their own terms.
